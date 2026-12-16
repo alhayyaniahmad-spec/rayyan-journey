@@ -1264,11 +1264,11 @@ var doorShut=false;function doorClose(){var g=$('#gate'),b=$('[data-act="door-cl
 function buildLanding(){var ul=$('#nextDays');ul.innerHTML='';var rl=$('#ramadanLine');rl.textContent='';
  if(!HF){ul.innerHTML='<li><div><b>الاثنين والخميس من كل أسبوع</b><span>والأيام البيض: ١٣ و١٤ و١٥ من كل شهر هجري</span></div></li>';return}
  var white=null;for(var i=0;i<45;i++){var d=addDays(TODAY,i),h=hij(d);if(h&&h.d>=13&&h.d<=15){var list=[];for(var j=0;j<=15-h.d;j++)list.push(addDays(d,j));white={d:list,h:h};break}}
- var mon=null,thu=null;for(var k=0;k<8;k++){var x=addDays(TODAY,k);if(!mon&&x.getDay()===1)mon=x;if(!thu&&x.getDay()===4)thu=x}
+ function inWhite(x){return !!white&&white.d.some(function(w){return w.toDateString()===x.toDateString()})}var mon=null,thu=null;for(var k=0;k<15;k++){var x=addDays(TODAY,k);if(inWhite(x))continue;if(!mon&&x.getDay()===1)mon=x;if(!thu&&x.getDay()===4)thu=x}
  function gday(d){return ar(d.getDate())+' '+GM[d.getMonth()]}
  var rows=[];
  if(white){var w0=white.d[0],w1=white.d[white.d.length-1],h0=hij(w0);rows.push({d:w0,ic:ar(h0.d),t:(relDay(w0)?relDay(w0)+': ':'')+'الأيام البيض',s:(white.d.length>1?WD[w0.getDay()]+' '+gday(w0)+' إلى '+WD[w1.getDay()]+' '+gday(w1):WD[w0.getDay()]+' '+gday(w0))+' • '+ar(h0.d)+(white.d.length>1?'–١٥':'')+' '+HM[h0.m-1]})}
- [[mon,'الاثنين'],[thu,'الخميس']].forEach(function(p){var h=hij(p[0]);var rl=relDay(p[0]);rows.push({d:p[0],ic:h?ar(h.d):'•',t:(rl?rl+': ':'')+p[1],s:gday(p[0])+(h?' • '+ar(h.d)+' '+HM[h.m-1]:'')})});
+ [[mon,'الاثنين'],[thu,'الخميس']].forEach(function(p){if(!p[0])return;var h=hij(p[0]);var rl=relDay(p[0]);rows.push({d:p[0],ic:h?ar(h.d):'•',t:(rl?rl+': ':'')+p[1],s:gday(p[0])+(h?' • '+ar(h.d)+' '+HM[h.m-1]:'')})});
  rows.sort(function(x,y){return x.d-y.d}).forEach(function(r){ul.insertAdjacentHTML('beforeend','<li><span class="ic">'+r.ic+'</span><div><b>'+r.t+'</b><span>'+r.s+'</span></div></li>')});
  for(var r=0;r<400;r++){var dd=addDays(TODAY,r),hh=hij(dd);if(hh&&hh.m===9&&hh.d===1){rl.textContent=r===0?'رمضان يبدأ اليوم!':'يبدأ رمضان بعد نحو '+ar(r)+' يوماً حسب تقويم أم القرى؛ وقتٌ مناسب للتدرّب على صيام التطوع.';break}}}
 
