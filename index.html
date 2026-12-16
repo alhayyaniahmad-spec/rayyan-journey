@@ -80,7 +80,7 @@ button:focus{outline:none}
 .h2{font-family:var(--f-title);font-weight:700;font-size:60px;line-height:1.25;margin:2px 0 10px}
 .h3{font-family:var(--f-title);font-weight:700;font-size:42px;line-height:1.3;margin:4px 0 12px}
 .lead{font-size:29px;line-height:1.65;color:#D5D8F6}
-.lead b{color:var(--gold2)} .captain{margin:0;font-size:23px;font-weight:700;color:#9EA3D6} .captain b{color:var(--gold2)}
+.lead b{color:var(--gold2)} .captain{margin:0;font-size:23px;font-weight:700;color:#9EA3D6} .captain b{color:var(--gold2)} .farewell .fw{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px} .farewell .mega{font-size:118px;word-spacing:.18em} .farewell .dua{margin-top:26px;padding:26px 48px 32px;max-width:1220px} .farewell .dua .hadith{margin:12px 0 0;font-size:38px} .farewell .captain{margin-top:26px;font-size:26px}
 .note{font-size:21px;color:#9EA3D6}
 .center{text-align:center}
 .row{display:flex;align-items:center}
@@ -432,7 +432,7 @@ button:focus{outline:none}
 .toast.show{display:flex;animation:pop .4s}
 .field{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:24px}
 .field input{width:120px;height:56px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:700 26px var(--f-ui);text-align:center}
-.keys{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:22px;margin-top:6px}
+.keys{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:10px 22px;font-size:22px;margin-top:6px} #setOv .box{max-height:860px;overflow:auto}
 .keys kbd{font:700 18px var(--f-ui);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:8px;padding:4px 10px;direction:ltr;display:inline-block}
 </style>
 </head>
@@ -773,6 +773,18 @@ button:focus{outline:none}
     </div>
   </div>
 </section>
+<section class="scene farewell" data-id="farewell" data-station="5" data-note="اشكري الطالبات، ثم اقرئي الدعاء ودعيهنّ يؤمِّنَّ.">
+<div class="fw">
+<div class="kicker">ختام الرحلة</div>
+<h2 class="mega"><span class="goldtext">شكراً لكنّ</span></h2>
+<p class="lead">على حُسنِ الإصغاءِ وجميلِ المشاركة</p>
+<div class="card dua">
+<span class="riddle-tag">دعاء</span>
+<p class="hadith">اللَّهُمَّ انْفَعْهُنَّ بِمَا عَلَّمْتَهُنَّ، وَعَلِّمْهُنَّ مَا يَنْفَعُهُنَّ، وَزِدْهُنَّ عِلْمًا،<br>وَاجْعَلْنَا وَإِيَّاهُنَّ مِمَّنْ يُدْعَوْنَ مِنْ بَابِ الرَّيَّانِ.</p>
+</div>
+<p class="captain">قائدة الرحلة: <b>الأستاذة صالحة الحياني</b></p>
+</div>
+</section>
 
 <!-- ======= overlays ======= -->
 <div class="ov" id="mapOv">
@@ -810,7 +822,8 @@ button:focus{outline:none}
   <button class="close" data-act="ov-close">×</button>
   <h3>الإعدادات</h3>
   <div class="field"><span>عدد المقاعد (الطالبات)</span><div class="row gap"><button class="btn ghost small" data-act="seats-dec">−</button><input id="seatsIn" type="number" min="4" max="48"><button class="btn ghost small" data-act="seats-inc">+</button></div></div>
-  <div class="field"><span>موعد الإقلاع (بداية الحصة)</span><input id="depIn" type="time" style="width:200px;color-scheme:dark"></div>
+  <div class="field"><span>تاريخ الرحلة (يوم الحصة)</span><input id="depDateIn" type="date" style="width:240px;color-scheme:dark"></div>
+<div class="field"><span>موعد الإقلاع (بداية الحصة)</span><input id="depIn" type="time" style="width:200px;color-scheme:dark"></div>
 <div class="field"><span>المؤثرات الصوتية</span><button class="btn ghost small" data-act="sound" id="soundBtn">تعمل</button></div>
   <div class="field" style="border:0"><span>رحلة جديدة (تصفير الأختام والقرعة والأقفال)</span><button class="btn stamp-btn small" data-act="reset-all">رحلة جديدة</button></div>
   <h3 style="margin-top:18px;font-size:30px">المفاتيح</h3>
@@ -892,7 +905,7 @@ var AR='٠١٢٣٤٥٦٧٨٩'; function ar(n){return String(n).replace(/[0-9]/g,
 var KEY='rayyan-journey-v2';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-var DEF={scene:0,stamps:[false,false,false,false],seats:30,dep:'10:30',picked:[],absent:[],sound:true,preq:{},wheel:{},locks:0,gateOpen:false,chests:{},q:0};
+var DEF={scene:0,stamps:[false,false,false,false],seats:30,dep:'10:30',depDate:'2026-12-21',picked:[],absent:[],sound:true,preq:{},wheel:{},locks:0,gateOpen:false,chests:{},q:0};
 var S=Object.assign({},DEF,load()||{});
 ['stamps','picked','absent'].forEach(function(k){if(!Array.isArray(S[k]))S[k]=DEF[k].slice()});
 
@@ -939,9 +952,10 @@ var TODAY=new Date();TODAY.setHours(12,0,0,0);
 var HT=hij(TODAY);
 function tickClock(){var n=new Date(),hh=n.getHours();var t=ar(hh%12||12)+':'+ar(('0'+n.getMinutes()).slice(-2))+' '+(hh<12?'ص':'م');$('#timeNow').textContent=t;}
 $('#hijriNow').textContent=HT?hstr(HT):gstr(TODAY);
-$('#passDate').textContent=WD[TODAY.getDay()]+' '+(HT?hstr(HT):gstr(TODAY));
+
 tickClock();setInterval(tickClock,15000);
-function showDep(){var m=/^(\d{1,2}):(\d{2})/.exec(S.dep||'')||[0,'10','30'];var h=+m[1];$('#passTime').textContent=ar(h%12||12)+':'+ar(m[2])+' '+(h<12?'ص':'م')}
+function flightDate(){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(S.depDate||'')||[0,'2026','12','21'];return new Date(+m[1],+m[2]-1,+m[3],12)}
+function showDep(){var m=/^(\d{1,2}):(\d{2})/.exec(S.dep||'')||[0,'10','30'];var h=+m[1];$('#passTime').textContent=ar(h%12||12)+':'+ar(m[2])+' '+(h<12?'ص':'م');var fd=flightDate(),hd=hij(fd);$('#passDate').textContent=hd?WD[fd.getDay()]+' '+hstr(hd):gstr(fd)}
 showDep();
 
 /* ---------- data ---------- */
@@ -1004,7 +1018,7 @@ function stationOf(i){return +scenes[i].dataset.station}
 function buildRoute(){var r=$('#route');r.innerHTML='';STN.forEach(function(n,i){var b=document.createElement('button');b.className='rnode';b.dataset.st=i;b.innerHTML='<span class="rdot"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6"/></svg></span><span class="rlbl">'+n+'</span>';b.addEventListener('click',function(){jumpStation(i)});r.appendChild(b)})}
 buildRoute();
 function chrome(){var st=stationOf(cur);$$('.rnode').forEach(function(n,i){n.classList.toggle('cur',i===st);var done=(i>=1&&i<=4)?S.stamps[i-1]:(i===0?st>0:false);n.classList.toggle('done',!!done&&i!==st)});$('#stName').textContent=STNFULL[st];$('#dpos').textContent=ar(cur+1)+' / '+ar(scenes.length);if(noteOn)showNote()}
-function go(i,o){o=o||{};i=Math.max(0,Math.min(scenes.length-1,i));if(i===cur)return;var prev=cur;var ps=prev>=0?stationOf(prev):0,ns=stationOf(i);if(prev>=0)scenes[prev].classList.remove('active');cur=i;scenes[i].classList.add('active');if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}hideBanner();stage.classList.toggle('moon-on',scenes[i].classList.contains('st-title')||scenes[i].dataset.id==='boarding');S.scene=i;save();chrome();enter(scenes[i].dataset.id);
+function go(i,o){o=o||{};i=Math.max(0,Math.min(scenes.length-1,i));if(i===cur)return;var prev=cur;var ps=prev>=0?stationOf(prev):0,ns=stationOf(i);if(prev>=0)scenes[prev].classList.remove('active');cur=i;scenes[i].classList.add('active');if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}hideBanner();stage.classList.toggle('moon-on',scenes[i].classList.contains('st-title')||scenes[i].dataset.id==='boarding'||scenes[i].dataset.id==='farewell');S.scene=i;save();chrome();enter(scenes[i].dataset.id);
  if(prev>=0&&ns!==ps&&!o.quiet&&(scenes[i].classList.contains('st-title')||scenes[i].dataset.id==='landing'))flight(ps,ns)}
 function next(){go(cur+1)}function prev(){go(cur-1,{quiet:true})}
 function jumpStation(st){for(var i=0;i<scenes.length;i++){if(stationOf(i)===st){go(i);return}}}
@@ -1106,12 +1120,13 @@ function toggleNote(){noteOn=!noteOn;if(noteOn)showNote();else $('#noteBox').cla
 function full(){try{if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(function(){})}else{document.exitFullscreen()}}catch(e){}}
 
 /* ---------- settings ---------- */
-function openSettings(){$('#seatsIn').value=S.seats;$('#depIn').value=S.dep||'10:30';$('#soundBtn').textContent=S.sound?'تعمل':'متوقفة';openOv('setOv')}
+function openSettings(){$('#seatsIn').value=S.seats;$('#depIn').value=S.dep||'10:30';$('#depDateIn').value=S.depDate||'2026-12-21';$('#soundBtn').textContent=S.sound?'تعمل':'متوقفة';openOv('setOv')}
 function setSeats(n){n=Math.max(4,Math.min(48,n|0));S.seats=n;S.picked=S.picked.filter(function(s){return seatList().indexOf(s)>=0});S.absent=S.absent.filter(function(s){return seatList().indexOf(s)>=0});save();$('#seatsIn').value=n}
 $('#seatsIn').addEventListener('change',function(){setSeats(parseInt(this.value,10)||30)});
 $('#depIn').addEventListener('change',function(){S.dep=this.value||'10:30';save();showDep()});
+$('#depDateIn').addEventListener('change',function(){S.depDate=this.value||'2026-12-21';save();showDep()});
 function toggleSound(){S.sound=!S.sound;save();$('#soundBtn').textContent=S.sound?'تعمل':'متوقفة'}
-function resetAll(){var keep={seats:S.seats,sound:S.sound,dep:S.dep};S=Object.assign({},JSON.parse(JSON.stringify(DEF)),keep);save();closeOv();renderAll();go(0,{quiet:true});toast('بدأت رحلة جديدة.')}
+function resetAll(){var keep={seats:S.seats,sound:S.sound,dep:S.dep,depDate:S.depDate};S=Object.assign({},JSON.parse(JSON.stringify(DEF)),keep);save();closeOv();renderAll();go(0,{quiet:true});toast('بدأت رحلة جديدة.')}
 
 /* ---------- stamps ---------- */
 function stampSVG(i,on){var c=STAMPC[i];var nm=STAMPN[i];var date=HT?(ar(HT.d)+' '+HM[HT.m-1]):'';
