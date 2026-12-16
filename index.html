@@ -1170,7 +1170,7 @@ function buildChips(){var w=$('#chips');w.innerHTML='';PREQ.forEach(function(p){
 function preqTotal(){var t=0;for(var k in S.preq)t+=S.preq[k]||0;$('#preqTotal').textContent=ar(t)}
 $('#chips').addEventListener('click',function(e){var chip=e.target.closest('.chip');if(!chip)return;var k=chip.dataset.k;var n=S.preq[k]||0;if(e.target.classList.contains('minus')){n=Math.max(0,n-1)}else{n++;SND.tick()}S.preq[k]=n;save();chip.querySelector('.cnt').textContent=ar(n);chip.classList.toggle('zero',!n);chip.classList.remove('bump');void chip.offsetWidth;chip.classList.add('bump');preqTotal()});
 function preqReset(){S.preq={};save();buildChips()}
-function buildTodayHook(){var el=$('#todayHook');if(!el)return;var dw=TODAY.getDay(),parts=[];if(dw===1||dw===4)parts.push('اليوم '+WD[dw]+'، وهو من الأيام التي يُسن صيامها. فمن منكنّ صائمة اليوم؟');var ws=whiteStart();if(ws&&ws.i===1)parts.push('وغداً تبدأ الأيام البيض.');else if(ws&&ws.i===0)parts.push('واليوم من الأيام البيض.');el.textContent=parts.join(' ')}
+function buildTodayHook(){var el=$('#todayHook');if(!el)return;el.textContent='اليوم '+WD[TODAY.getDay()]+'. فمن منكنّ صائمة اليوم؟'}
 
 /* ---------- seven tiles ---------- */
 function buildTiles(){var w=$('#tiles');w.innerHTML='';TILES.forEach(function(t,i){var b=document.createElement('button');b.className='tile';b.innerHTML='<div class="tile-in"><div class="tf"><span class="num">'+ar(i+1)+'</span><svg viewBox="0 0 64 64">'+t.i+'</svg><span class="hint">'+t.h+'</span><span class="q">المسي للكشف</span></div><div class="tb"><h4>'+t.t+'</h4><p class="'+(t.q?'qt':'')+'">'+t.p+'</p></div></div>';b.addEventListener('click',function(){b.classList.toggle('open');if(b.classList.contains('open'))SND.good()});w.appendChild(b)})}
@@ -1228,9 +1228,8 @@ function buildWheel(){var w=$('#wheel');var h='<circle cx="330" cy="330" r="250"
  $$('.hubbtn',w).forEach(function(g){g.addEventListener('click',function(){selMonth(g.dataset.hub)})});
  wheelDots();wheelIdle()}
 function wheelDots(){$$('#wheel .dots').forEach(function(g){var m=+g.dataset.m;var items=WITEMS[m]||[];var p=wnodePos(m);var s='';items.forEach(function(it,j){var done=S.wheel[it.k];var col=!done?'#3F4690':(it.v==='g'?'#22A866':it.v==='y'?'#F2BE2C':it.v==='r'?'#E5484D':'#9EA3D6');s+='<circle cx="'+(p[0]-(items.length-1)*9+j*18)+'" cy="'+(p[1]+64)+'" r="7" fill="'+col+'"/>'});g.innerHTML=s})}
-function wheelIdle(){var p=$('#wpanel');var extra='';if(HT){extra='<p class="wp-empty" style="margin-top:18px">اليوم <b>'+hstr(HT)+'</b>'+(HT.m===7?'، ونحن في <b>رجب</b>: صيام الأيام البيض فيه سنة كسائر الشهور، والمكروه أن يُخصّ رجب كله بالصوم.':'.')+'</p>'}
- var wsx=whiteStart();if(HT&&wsx&&wsx.i>0&&wsx.i<=3){extra+='<p class="wp-empty">'+(wsx.i===1?'وغداً':'وبعد '+ar(wsx.i)+' أيام')+' تبدأ <b>الأيام البيض</b>.</p>'}
- p.innerHTML='<div class="kicker" style="--acc:var(--violet)">دائرة السنة الهجرية</div><h2 class="h2">في كل شهرٍ يومٌ له حكم</h2><p class="wp-empty">المسي شهراً تتوهج دائرته بالذهبي، أو «كل أسبوع» و«كل شهر» في الوسط.<br>تقرأ صاحبة البطاقة كلام اليوم، ثم ترفع الطالبات <b>الأخضر</b> أو <b>الأصفر</b> أو <b>الأحمر</b>.</p>'+extra}
+function wheelIdle(){var p=$('#wpanel');var extra='';if(HT){extra='<p class="wp-empty" style="margin-top:18px">اليوم <b>'+hstr(HT)+'</b>. فلنبدأ بشهرنا هذا: <b>'+HM[HT.m-1]+'</b>.</p>'}
+ p.innerHTML='<div class="kicker" style="--acc:var(--violet)">دائرة السنة الهجرية</div><h2 class="h2">في كل شهرٍ يومٌ له حكم</h2><p class="wp-empty">المسي شهراً تتوهج دائرته بالذهبي، أو «كل أسبوع» و«كل شهر» في الوسط.<br>تقرأ طالبةٌ كلامَ اليوم، ثم ترفع الطالبات <b>الأخضر</b> أو <b>الأصفر</b> أو <b>الأحمر</b>.</p>'+extra}
 function selMonth(m){WSEL=m;WITEM=0;$$('#wheel .mnode').forEach(function(g){g.classList.toggle('sel',+g.dataset.m===m)});$$('#wheel .hubbtn').forEach(function(g){g.classList.toggle('sel',g.dataset.hub===m)});
  if(typeof m==='number'){$('#planeRot').style.transform='rotate('+((m-1)*30)+'deg)';SND.whoosh()}
  renderWItem()}
